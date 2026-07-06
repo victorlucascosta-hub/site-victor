@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEYMAR JR • O Fenômeno da Seleção</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --green: #00A651;
+            --yellow: #FFCD00;
+            --dark: #0A1428;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0A1428 0%, #1a2a5a 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 20, 40, 0.75), rgba(10, 20, 40, 0.85)), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-bottom: 6px solid var(--yellow);
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--yellow), #fff, var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            margin-bottom: 20px;
+            letter-spacing: -4px;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: var(--yellow);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 20, 40, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 3px solid var(--green);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--yellow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--yellow);
+            transform: translateY(-3px);
+        }
+        
+        section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, var(--green), var(--yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: var(--yellow);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(var(--green), var(--yellow));
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            margin: 60px 0;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            width: 45%;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 205, 0, 0.3);
+            transition: transform 0.4s;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.05);
+        }
+        
+        .timeline-year {
+            background: var(--yellow);
+            color: #000;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 0 30px rgba(255, 205, 0, 0.6);
+            z-index: 2;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.08);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--green);
+            transition: all 0.4s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-15px);
+            background: rgba(0, 166, 81, 0.2);
+            border-color: var(--yellow);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--yellow);
+            line-height: 1;
+        }
+        
+        .wc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .wc-card {
+            background: linear-gradient(145deg, #1a2a5a, #0f1e3d);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.4s;
+        }
+        
+        .wc-card:hover {
+            border-color: var(--yellow);
+            transform: scale(1.04);
+        }
+        
+        .wc-header {
+            padding: 20px;
+            background: var(--green);
+            color: white;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #05080f;
+            padding: 80px 30px 40px;
+            text-align: center;
+            border-top: 5px solid var(--green);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--green), #00c76a);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 166, 81, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 166, 81, 0.6);
+        }
+        
+        .soccer-ball {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.1;
+            animation: float 25s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-futbol"></i> NEYMAR JR
+            </div>
+            <div class="nav-links">
+                <a href="#biografia">Biografia</a>
+                <a href="#selecao">Seleção</a>
+                <a href="#copas">Copas do Mundo</a>
+                <a href="#estatisticas">Estatísticas</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>NEYMAR JR</h1>
+            <p class="subtitle">O Maior Artilheiro da História da Seleção Brasileira</p>
+            <p style="font-size: 1.4rem; max-width: 700px; margin: 0 auto 40px;">80 Gols • 130 Jogos • 4 Copas do Mundo • Lenda Viva do Futebol Brasileiro</p>
+            <a href="#selecao" class="btn">Conheça sua História na Amarelinha</a>
+        </div>
+        
+        <!-- Decorative soccer balls -->
+        <div class="soccer-ball" style="top: 20%; left: 10%; animation-delay: 0s;">⚽</div>
+        <div class="soccer-ball" style="top: 60%; right: 15%; animation-delay: 8s;">⚽</div>
+    </header>
+
+    <!-- Biografia -->
+    <section id="biografia">
+        <h2 class="section-title">A Jornada de um Gênio</h2>
+        <div style="max-width: 900px; margin: 0 auto; font-size: 1.2rem; text-align: center;">
+            <p>Nascido em 5 de fevereiro de 1992, Neymar da Silva Santos Júnior explodiu no Santos e se tornou um dos maiores talentos da história do futebol.</p>
+            <p>Sua habilidade, alegria e talento encantaram o mundo inteiro vestindo a camisa da Seleção Brasileira.</p>
+        </div>
+    </section>
+
+    <!-- Seleção -->
+    <section id="selecao" style="background: rgba(0,0,0,0.4);">
+        <h2 class="section-title">Carreira na Seleção Brasileira</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">130</div>
+                <p>Jogos</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">80</div>
+                <p>Gols</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">59</div>
+                <p>Assistências</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1</div>
+                <p>Ouro Olímpico 2016</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; font-size: 1.3rem;">
+            <p><strong>Principais Conquistas:</strong> Copa das Confederações 2013 • Ouro Olímpico Rio 2016 • Vice-Copa América 2021</p>
+        </div>
+    </section>
+
+    <!-- Copas do Mundo -->
+    <section id="copas">
+        <h2 class="section-title">Nas Copas do Mundo</h2>
+        <div class="wc-grid">
+            <div class="wc-card">
+                <div class="wc-header">2014 • Brasil</div>
+                <div style="padding: 30px;">
+                    <h3>5 Jogos • 4 Gols • 1 Assistência</h3>
+                    <p>Chuteira de Bronze. Principal destaque até a lesão nas quartas de final.</p>
+                </div>
+            </div>
+            
+            <div class="wc-card">
+                <div class="wc-header">2018 • Rússia</div>
+                <div style="padding: 30px;">
+                    <h3>5 Jogos • 2 Gols • 2 Assistências</h3>
+                    <p>Eliminado nas Quartas de final.</p>
+                </div>
+            </div>
+            
+            <div class="wc-card">
+                <div class="wc-header">2022 • Catar</div>
+                <div style="padding: 30px;">
+                    <h3>3 Jogos • 2 Gols • 1 Assistência</h3>
+                    <p>Eliminado nas Quartas de final.</p>
+                </div>
+            </div>
+            
+            <div class="wc-card">
+                <div class="wc-header">2026 • EUA/CAN/MEX</div>
+                <div style="padding: 30px;">
+                    <h3>2 Jogos • 1 Gol</h3>
+                    <p>Eliminado nas Oitavas. Jogo de despedida da Seleção.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estatísticas -->
+    <section id="estatisticas" style="background: rgba(0, 166, 81, 0.15);">
+        <h2 class="section-title">Números que Entram para a História</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">9</div>
+                <p>Gols em Copas do Mundo</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15</div>
+                <p>Partidas em Mundiais</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">139</div>
+                <p>Gols + Assistências pela Seleção</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size: 2.2rem; margin-bottom: 20px;">🇧🇷 NEYMAR JR • LEGADO ETERNO</p>
+        <p style="font-size: 1.2rem;">Maior artilheiro da história da Seleção Brasileira</p>
+        <p style="margin-top: 50px; opacity: 0.8;">
+            "Sonhe grande. Trabalhe duro. Nunca desista." — Neymar Jr
+        </p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
